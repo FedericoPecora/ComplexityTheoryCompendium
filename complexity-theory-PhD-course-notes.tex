@@ -199,20 +199,40 @@
 \pagenumbering{roman} 
 \section*{Preface}
 %\addcontentsline{toc}{section}{\protect\numberline{}Preface}%
-This report summarizes the lectures given in the graduate course on Computational Complexity Theory (50DT041) given at \"Orebro University. This is an introductory graduate course aimed at PhD students whose background is not necessarily in Computer Science. The aim is to provide literacy in computational complexity and the ability to understand the complexity of new problems that may arise in one's own research. The course assumes as prerequisites topics typically covered in discrete math courses offered in Computer Science/Engineering departments. Also, it is assumed that students have taken the course ``Topics in Contemporary Computer Science'' (50DT056), which introduces models of computation, Turing machines, and the notion of decidability.
+This report summarizes the lectures given in \"Orebro University's graduate course on Computational Complexity Theory (50DT041). This is an introductory graduate course aimed at PhD students whose background is not necessarily in Computer Science. The aim is to provide literacy in computational complexity and the ability to understand the complexity of new problems that may arise in one's own research. The course assumes as prerequisites topics typically covered in discrete math courses offered in Computer Science/Engineering departments. Also, it is assumed that students have taken the course ``Topics in Contemporary Computer Science'' (50DT056), which introduces models of computation, Turing machines, and the notion of decidability.
 
-Chapter 2 of the book by Cormen et al.~``Introduction to Algorithms'' (MIT Press, 2014) is a good reference for Part I on Algorithm Complexity. The remainder of the course is based primarily on Chapters 17, 27, 28 and 29 of the book by Elaine Rich ``Automata, Computability and Complexity'' (Prentice Hall, 2008). Pointers to relevant sections in these books (referred to as CLRS and ER, respectively) are given in margin notes throughout this document. These lecture notes also include several additional topics which are not covered or treated only superficially in the two books, namely, the relation between decision and search problems, a more detailed discussion of the class \coNP{}, and the complexity of problems with succinct representations.
+Chapter 2 of the book by Cormen et al.~``Introduction to Algorithms'' (MIT Press, 2014) is a good reference for Part I on Algorithm Complexity. The remainder of the course is based primarily on Chapters 17, 27, 28 and 29 of the book by Elaine Rich ``Automata, Computability and Complexity'' (Prentice Hall, 2008). Pointers to relevant sections in these books (referred to as CLRS and ER, respectively) are given in margin notes throughout this document. These lecture notes also include several additional topics which are not covered or are treated only superficially in the two books, namely, the relation between decision and search problems, a more detailed discussion of the class \coNP{}, and the complexity of problems with succinct representations.
 \nocite{Cormen:2009:IAT:1614191,rich2008automata}
 
 These notes are intended to summarize and support the discussions carried out during class. They do not substitute reading the relevant sections of the books and attending classes. Note also that the material presented here is a constant work in progress.
 
 For comments, errors, and omissions, please contact me at \url{federico.pecora@oru.se}. Special thanks go to the students of the fall 2018 edition of this course for their many comments and suggestions.
 
-\vspace{0.3cm}
+\vspace{0.2cm}
 \begin{flushright}
   Federico Pecora\\
   July 2019\\
   \"Orebro, Sweden
+\end{flushright}
+
+\section*{2025 Addendum: Complexity Theory in Applied Science}
+%This addendum provides an update on the status of these notes and offers a personal reflection on the enduring value of Computational Complexity Theory since the original preface was written in July 2019.
+
+In 2022, I transitioned from academia to industry R\&D. My current work focuses on applied science problems within the area of AI and Robotics. I did not expect to return to this compendium as often as I do in this application-driven environment.
+
+The most challenging part of designing an algorithmic solution to a real-world problem is mapping requirements to a fitting formal representation. A deeper understanding of the fundamentals of complexity theory offers a sort of superpower: a sixth sense for assessing the resources needed---in terms of time, space, data, compute---to solve a new problem.
+%
+This principle applies across all modern paradigms, including Machine Learning (ML) and Foundational Models, Automated Reasoning and Formal Verification, and Neurosymbolic AI (the combination of these approaches). Knowing how difficult a problem is (i.e., its complexity class like \P{}, \NP{}, or \PSPACE{}) is an indispensable guide for practical strategies. It informs crucial design decisions, such as how to formally represent the problem for automated reasoning frameworks; how to structure the data for an ML-driven solution; and which assumptions are reasonable to make to render hard problems easier to tackle or even tractable.
+
+As I regularly consult these notes for my own professional use, I have continued to correct, refine, and update the material where necessary. One day, I hope to dedicate more time to writing a detailed monograph about the crucial connection between computational complexity theory and applied science in the AI/Robotics domain. In the meantime, I hope these notes continue to be useful to students and researchers seeking a foundational understanding of this critical field.
+
+Please note my updated contact for any errors and omissions: \url{federico.pecora@gmail.com}
+
+\vspace{0.2cm}
+\begin{flushright}
+  Federico Pecora\\
+  December 2025\\
+  Boston, MA
 \end{flushright}
 
 \tableofcontents
@@ -806,7 +826,7 @@ We will often ``convert'' optimization problems to decision problems as well.
 %
 \bookref{ER}{27}{27.3.2}
 
-For example, for the problem of
+For example, for the problem
 %
 \begin{quote}
 \myul{Find the shortest path from vertex $u$ to vertex $v$ in a weighted undirected graph $G$}
@@ -838,7 +858,7 @@ If $M$ accepts $L$ in polynomial time, swap accepting- and non-accepting states 
 
 But what is the complement exactly?
 
-\section{Defining Complement}
+\section{Defining $\neg L$, the Complement of $L$}
 \bookref{ER}{28}{28.1.1}
 \vspace{-0.3cm}%
 \begin{align*}
@@ -2075,7 +2095,7 @@ Let's summarize here:
 
 Hence, we have that
 \begin{coro}
-$\P \neq \NP \;\text{if and only if}\; \NP \setminus (\P \cup \NP\text{-complete}) \neq \emptyset$.
+$\P \neq \NP \;\text{if and only if}\;\; \NP \setminus (\P \cup \NP\text{-complete}) \neq \emptyset$.
 \end{coro}
 
 \section{Problems That Could Be in the Gap}
@@ -2108,7 +2128,7 @@ Another one that we cannot prove to be in \P{} nor to be \NP-complete:
 \end{align*}\index{Problems in \NP{} but perhaps not in \P!SUM-ROOTS}
 
 \begin{quote}
-{\em ``A major bottleneck in proving \NP-completeness for geometric problems is a mismatch between the real-number and Turing machine models of computation: one is good for geometric algorithms but bad for reductions, and the other vice versa. Specifically, \myul{it is not known on Turing machines how to quickly compare a sum of distances (square roots of integers) with an integer or other similar sums}, so even (decision versions of) easy problems such as the [Euclidian] minimum spanning tree are not known to be in \NP.''} \citep{eppstein-web}
+{\em ``A major bottleneck in proving \NP-completeness for geometric problems is a mismatch between the real-number and Turing machine models of computation: one is good for geometric algorithms but bad for reductions, and the other vice versa. Specifically, \myul{it is not known on Turing machines how to quickly compare a sum of distances (square roots of integers) with an integer or other similar sums}, so even (decision versions of) easy problems such as the [Euclidean] minimum spanning tree are not known to be in \NP.''} \citep{eppstein-web}
 \end{quote}
 %[D.~Eppstein]\footnote{See ``The Geometry Junkyard'', \url{https://www.ics.uci.edu/~eppstein/junkyard/open.html}.} 
 
